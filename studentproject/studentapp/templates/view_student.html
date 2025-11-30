@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Details</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("{% static 'studentapp/images/Interest-1024x585.webp' %}") no-repeat center center/cover;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      backdrop-filter: blur(2px);
+    }
+
+    .student-card {
+      width: 420px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* ===== Header Section ===== */
+    .card-header {
+      background: linear-gradient(135deg, #ff6600, #ff9966);
+      color: #fff;
+      padding: 30px 20px;
+    }
+
+    .card-header h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .card-header p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    /* ===== Details Section ===== */
+    .card-body {
+      padding: 25px;
+    }
+
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .details-table tr {
+      border-bottom: 1px solid #ddd;
+    }
+
+    .details-table td {
+      padding: 12px 8px;
+      text-align: left;
+      font-size: 16px;
+    }
+
+    .details-table td:first-child {
+      font-weight: 600;
+      color: #333;
+      width: 45%;
+    }
+
+    .details-table td:last-child {
+      color: #555;
+      background-color: #fffaf6;
+      border-radius: 8px;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    /* ===== Footer Button ===== */
+    .card-footer {
+      padding: 15px;
+      background: #fff3e0;
+      border-top: 1px solid #ffb380;
+    }
+
+    .back-btn {
+      background: #ff6600;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #e05500;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 480px) {
+      .student-card {
+        width: 90%;
+      }
+
+      .details-table td {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="student-card">
+    <div class="card-header">
+      <h1>{{ student.name }}</h1>
+      <p>Student ID: {{ student.studentid }}</p>
+    </div>
+
+    <div class="card-body">
+      <table class="details-table">
+        <tr><td>Email</td><td>{{ student.email }}</td></tr>
+        <tr><td>Mobile No</td><td>{{ student.mobileno }}</td></tr>
+        <tr><td>Department</td><td>{{ student.department }}</td></tr>
+        <tr><td>Semester</td><td>{{ student.semester }}</td></tr>
+        <tr><td>College Fees</td><td>{{ student.collegefees }}</td></tr>
+        <tr><td>Exam Fees</td><td>{{ student.examfees }}</td></tr>
+        <tr><td>Total Fees</td><td>{{ student.totalfees }}</td></tr>
+        <tr><td>Payment Status</td><td>{{ student.payment }}</td></tr>
+      </table>
+    </div>
+
+    <div class="card-footer">
+      <button class="back-btn" onclick="history.back()">← Back</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,220 @@
+  {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students Database</title>
+  <style>
+    /* ===== GENERAL STYLES ===== */
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background-color: #f4f7fa;
+      margin: 0;
+      padding: 10px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 700;
+      color: #0d9488;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ===== ADD BUTTON ===== */
+    .add-btn {
+      /* display: block; */
+      display: inline-block;
+      margin-bottom: 20px;
+      margin: 0 auto 25px;
+      padding: 12px 25px;
+      background-color: #16a34a;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 8px rgba(22, 163, 74, 0.25);
+    }
+
+    .add-btn:hover {
+      background-color: #0d8a3a;
+      transform: translateY(-2px);
+    }
+
+    /* ===== TABLE STYLING ===== */
+    .table-container {
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1000px;
+      text-align: center;
+    }
+
+    th, td {
+      padding: 14px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #0d9488;
+      color: white;
+      text-transform: capitalize;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid gainsboro;
+    }
+
+    td {
+      color: #333;
+      font-size: 15px;
+      border: 1px solid gainsboro;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    tr:hover {
+      background-color: #e0f2fe;
+      transition: 0.3s;
+    }
+
+
+    /* ===== ACTION BUTTONS ===== */
+    td.actions {
+  white-space: nowrap; /* prevents wrapping */
+  text-align: center;
+}
+
+    
+    .btn {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  color: #fff;
+  font-size: 13px;
+  transition: 0.3s;
+  margin: 0px; /* small spacing between buttons */
+}
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .view {
+      background-color: #0ea5e9;
+    }
+    .update {
+      background-color: #eab308;
+    }
+    .delete {
+      background-color: #ef4444;
+    }
+
+    td:last-child {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+      table {
+        font-size: 13px;
+      }
+      th, td {
+        padding: 10px;
+      }
+      .btn {
+        font-size: 12px;
+        padding: 5px 8px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 10px;
+      }
+      .add-btn {
+        width: 100%;
+        text-align: center;
+      }
+      th, td {
+        font-size: 12px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Students Database</h2>
+
+  <a href="{% url 'add_student' %}" class="add-btn">+ Add New Student</a>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile No</th>
+          <th>Department</th>
+          <th>Semester</th>
+          <th>College Fees</th>
+          <th>Exam Fees</th>
+          <th>Total Fees</th>
+          <th>Payment Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for student in students %}
+  {% if student.id %}
+         <tr>
+    <td>{{ student.studentid }}</td>
+    <td>{{ student.name }}</td>
+    <td>{{ student.email }}</td>
+    <td>{{ student.mobileno }}</td>
+    <td>{{ student.department }}</td>
+    <td>{{ student.semester }}</td>
+     <td>{{ student.collegefees }}</td> 
+     <td>{{ student.examfees }}</td> 
+     <td>{{ student.totalfees }}</td> 
+    <td>{{ student.payment }}</td>
+    <td>
+      <a href="{% url 'view_student' student.id %}" class="btn view">View</a>
+      <a href="{% url 'edit_student' student.id %}" class="btn update">Update</a>
+      <a href="{% url 'delete_student' student.id %}" class="btn delete">Delete</a>
+    </td>
+  </tr>
+  {% endif %}
+{% empty %}
+  <tr>
+    <td colspan="7" style="text-align:center;">No students found.</td>
+  </tr>
+{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

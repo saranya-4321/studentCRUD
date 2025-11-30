@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Fees Status</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" 
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("{% static 'studentapp/images/pexels-black-ice-551383-1314540.jpg' %}") no-repeat center center/cover;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    form {
+      width: 75%;
+      max-width: 650px;
+      background-color: rgba(255, 255, 255, 0.788);
+      border-radius: 15px;
+      padding: 20px 30px;
+      box-sizing: border-box;
+      box-shadow: 0 8px 25px rgba(173, 171, 171, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #f3c807;
+      font-weight: 700;
+    }
+
+    h1 i {
+      color: rgb(0, 0, 0);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .form-column {
+      border-radius: 10px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #868686;
+      background-color: #f9f9f9;
+      outline: none;
+      margin-bottom: 8px;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #f5b041;
+      background-color: #fff;
+      box-shadow: 0 0 6px rgba(0,0,0,0.2);
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .button-container {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      border: none;
+      padding: 8px 45px;
+      font-size: 17px;
+      border-radius: 8px;
+      background-color: #f5b041;
+      color: #222;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #f7c879;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ If editing, form action goes to 'edit_student', else 'add_student' -->
+  <form 
+    action="{% if student %}{% url 'edit_student' student.id %}{% else %}{% url 'add_student' %}{% endif %}" 
+    method="POST" 
+    autocomplete="off"
+  >
+    {% csrf_token %}
+    <h1><i class="fa-solid fa-user-graduate"></i> Student Fees Status</h1>
+
+    <div class="form-grid">
+      <!-- Column 1 -->
+      <div class="form-column">
+        <label for="studentid">Student ID:</label>
+        <input type="number" name="studentid" placeholder="Enter student ID" value="{{ student.studentid|default:'' }}" required>
+
+        <label for="name">Full Name:</label>
+        <input type="text" name="name" placeholder="Enter full name" value="{{ student.name|default:'' }}" required>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email" placeholder="Enter email" value="{{ student.email|default:'' }}" required>
+
+        <label for="mobileno">Mobile No:</label>
+        <input type="text" name="mobileno" maxlength="10" placeholder="10-digit number" value="{{ student.mobileno|default:'' }}" required>
+
+        <label for="department">Department:</label>
+        <select name="department" required>
+          <option value="">-- Select Department --</option>
+          <option value="CSE" {% if student.department == "CSE" %}selected{% endif %}>CSE</option>
+          <option value="ECE" {% if student.department == "ECE" %}selected{% endif %}>ECE</option>
+          <option value="EEE" {% if student.department == "EEE" %}selected{% endif %}>EEE</option>
+          <option value="MECH" {% if student.department == "MECH" %}selected{% endif %}>MECH</option>
+          <option value="CIVIL" {% if student.department == "CIVIL" %}selected{% endif %}>CIVIL</option>
+        </select>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="form-column">
+        <label for="semester">Semester:</label>
+        <input type="number" name="semester" placeholder="e.g. 5" value="{{ student.semester|default:'' }}" required>
+
+        <label for="collegefees">College Fees:</label>
+        <input type="number" name="collegefees" placeholder="Enter college fees" value="{{ student.collegefees|default:'' }}" required>
+
+        <label for="examfees">Exam Fees:</label>
+        <input type="number" name="examfees" placeholder="Enter exam fees" value="{{ student.examfees|default:'' }}" required>
+
+        <label for="totalfees">Total Fees:</label>
+        <input type="number" name="totalfees" placeholder="College + Exam Fees" value="{{ student.totalfees|default:'' }}" required>
+
+        <label for="payment">Payment Status:</label>
+        <select name="payment" required>
+          <option value="">-- Select Payment Status --</option>
+          <option value="Fully Paid" {% if student.payment == "Fully Paid" %}selected{% endif %}>Fully Paid</option>
+          <option value="Partially Paid" {% if student.payment == "Partially Paid" %}selected{% endif %}>Partially Paid</option>
+          <option value="Unpaid" {% if student.payment == "Unpaid" %}selected{% endif %}>Unpaid</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button type="submit">
+        <i class="fa-solid fa-circle-check"></i>
+        {% if student %}Update{% else %}Add{% endif %}
+      </button>
+    </div>
+  </form>
+</body>
+</html>

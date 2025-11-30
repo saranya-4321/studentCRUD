@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if student %}Update{% else %}Add{% endif %} Student</title>
+    <style>
+        body { font-family: Arial; 
+            background: url("{%static 'studentapp/images/pexels-rdne-7842562.jpg' %}")no-repeat center center/cover; 
+            padding: 40px; }
+        form { width: 400px; background: #fff; padding: 20px; margin: auto; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+        h2 { text-align: center; margin-bottom: 20px; }
+        label { display: block; margin-top: 10px; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; }
+        button { margin-top: 15px; width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <form method="POST" autocomplete="off">
+        {% csrf_token %}
+        <h2>{% if student %}Update{% else %}Add{% endif %} Student</h2>
+
+        <label for="name">Name:</label>
+        <input type="text" name="name" value="{% if student %}{{ student.name }}{% endif %}" required>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email" value="{% if student %}{{ student.email }}{% endif %}" required>
+
+        <label for="age">Age:</label>
+        <input type="number" name="age" value="{% if student %}{{ student.age }}{% endif %}" required>
+
+        <label for="mobileno">Mobile No:</label>
+        <input type="text" name="mobileno" maxlength="10" value="{% if student %}{{ student.mobileno }}{% endif %}" required>
+
+        <label for="department">Department:</label>
+        <select name="department" required>
+            <option value="">--Select Department--</option>
+            <option value="CSE" {% if student and student.department == "CSE" %}selected{% endif %}>CSE</option>
+            <option value="ECE" {% if student and student.department == "ECE" %}selected{% endif %}>ECE</option>
+            <option value="EEE" {% if student and student.department == "EEE" %}selected{% endif %}>EEE</option>
+            <option value="MECH" {% if student and student.department == "MECH" %}selected{% endif %}>MECH</option>
+            <option value="CIVIL" {% if student and student.department == "CIVIL" %}selected{% endif %}>CIVIL</option>
+        </select>
+
+        <button type="submit">{% if student %}Update{% else %}Save Student{% endif %}</button>
+    </form>
+    
+</body>
+</html>
